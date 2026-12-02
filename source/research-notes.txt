@@ -1,0 +1,72 @@
+梁家聪　《两段间距整数装填的最优周期构型与周长空档》
+作者审阅稿 v1.1　2026 年 12 月 2 日（北京时间）
+
+本次对 v1 的复核
+
+两条主定理、偏差界、分拆计数及七点例子在文中假设下成立。原稿引言关于文献［2］定理 2 的一句话容易把一般下界读成精确值。v1.1 将其明确为密度下界，并在定理 1 的陈述中明确写出分拆系数为正整数。2025 年原文定理 2 为不等式，原作者的定理 3 给出了特定情形的等号。本文引理 4 独立提供本参数族所需的上界。
+https://arxiv.org/html/2407.01101v2
+
+复核首先重新解压 v1，核对 10 个归档条目与本地副本，并核验 SHA-256 清单。原 ZIP 的 SHA-256 为 c3d0904c09d2b056d74c958906c3c081b3bc19c9b01b6521d93c09caa74bb31a。v1 的主证明 Rigidity.lean 与本版所含副本逐字节相同，SHA-256 为 7a2780a687451d95ad862931cd455a084992148c3029ed7949461474292ec533。
+
+对照书面证明，关键步骤是取短窗内 q 个中心相对于第一个中心的负剩余类。它们恰好各占 0 到 q−1 一次，禁余数 1 强制其顺序，继而推出任意 q 个连续间距之和至少为 P。环上总和的等号刻画了所有周期最优者。固定 q 块、P<L<P+b 时，任何长间距的补弧强制其余间距皆为 b−1。若 e=L−P≤b−2 且 q≥3，则取 t=max(2,q−e)，补弧 (m+2−t)b+(e−q+t) 必是禁距。e=b−1 的构造和 q=2 边界分别核过。
+
+新增的 FiniteRing.lean 直接规定不同“中心、砖内格点”对不能得到相同的模 L 余数，包括同一块砖绕环后自身重叠的情形。它先对每一张指定的升序中心表证明有限模型与周期提升等价，再验证首两个周长、第二周长的平移唯一性以及有根最优构型与分拆目录的对应。模型等价证明不使用原论文的密度或间距定理。Lean 4.19.0 复核了原 16 条和补充审计 9 条公理清单声明。
+
+独立穷举取 2≤q≤8、1≤b−q≤6、−1≤m−q≤3，共 210 组参数。q≥3 时遍历 1≤L≤P+b−1，q=2 时遍历 1≤L≤P+3b。16,005 个参数与周长组合全部通过，放不下所需格点数的圆环直接由计数排除。对其余候选逐块比较真实格点占用，未在搜索分支中使用理论禁距、窗口不等式或预测结果。所有最小周长上共得到 17,934 个有根构型。q≥3 的 1,260 个内部空档参数与周长组合均无解。另对六种砖块、不同图上中心数的 30,873 个有根装填逐一核对等号分类和偏差界，覆盖中心数小于、等于和大于 q 的情形。
+
+七点例子额外遍历了周长 27 到 32 的全部三点子集。固定环上坐标时，各有 54、0、0、0、0、32 个中心集合。固定 0 为一个中心时，各有 6、0、0、0、0、3 个。对平移取等价类后，各有 2、0、0、0、0、1 种。此处平移不包括把环方向反转。
+
+一　复现
+
+manuscript.pdf 是论文，article.typ 是可编辑排版源文件，rings.pdf 是嵌入的矢量图。Rigidity.lean 是 v1 原始数学证明，FiniteRing.lean 是对有限圆环模型的补充证明。check.py 为原稿的独立有限检查，literal_audit.py 是本次复核另写的逐格穷举。literal-results.json 保存新穷举的分项结果。checks.txt 保存了验证器输出，SHA256SUMS.txt 给出各文件的 SHA-256。
+
+安装 Lean 4.19.0 和 Python 3.10 或以上后，在解压目录运行下列命令。lean-toolchain 可供 elan 选择准确版本。主证明只引入 Std。补充证明引入主证明。Python 程序仅使用标准库。
+
+    python recheck.py
+
+若 lean 不在命令搜索路径中，可用 python recheck.py --lean "实际的 Lean 可执行文件路径"。程序使用临时目录编译 Rigidity.lean 和 FiniteRing.lean，给 Lean 传入 --trust=0 -DwarningAsError=true，然后运行两个 Python 穷举。两个源文件的公理清单共列出 25 条声明。允许的标准逻辑依赖为 propext、Classical.choice 和 Quot.sound。标准库的 omega 为算术子目标生成可由内核复核的证明。
+
+可用 Typst 0.15.x 在本目录运行 typst compile article.typ manuscript.pdf。字体为 Cambria、Cambria Math、宋体、微软雅黑和 Consolas。成品 PDF 已含正文字体。rings.pdf 已随稿提供，只有改图时才需要用安装了 ReportLab 的 Python 运行 python figure.py。
+
+二　学术主张与选题依据
+
+研究对象是一维离散装填。一般密度是已有工作。本文提出的贡献是一个无限参数族中所有周期等号构型的有根分拆分类、偏差界，以及固定 q 块时最小与第二小可行周长之间任意长的空档和第二个周长的唯一构型。定理明确包含 q=2 的边界情形。不同参数族、非周期等号构型和 q≥3 时 P+b 以上的完整周长谱均超出本文结论。
+
+这次筛选也查看了组合博弈和信息论中能写成离散精确命题的问题。累积分取博弈的两步长最优策略与最终周期已由 Cohensius 等给出。删除信道的序列重构也已有按字母表和删除距离区分参数的精确结果。我们转向装填问题，因为已有密度结果足以界定尚需逐一比较的结构性主张。有关另两个方向的原文见下。
+https://arxiv.org/abs/1805.09368
+https://arxiv.org/abs/2609.16837
+
+三　截至 2026 年 12 月 2 日的公开查重记录
+
+1. Carraher、Galvin、Hartke、Radcliffe、Stolee 的一般定理给出整数距离图存在周期最优独立集，并对若干特殊距离集求密度。具体比较对象是周期最优解的存在性及局部间距证明方法。
+https://doi.org/10.1016/j.disc.2016.05.018
+https://arxiv.org/abs/1401.7183
+
+2. Natalchenko、Sagdeev，Journal of Graph Theory 110 (2025), 263–271。逐项对照了定理 2、定理 3 及其周期构造。代入 a=1、k=b-q 后，商为 −1，余数为 m+2−q，一般下界恰是 q/P。作者已经给出了一个实现此密度的构型。本文对这些结论明确归功于原作者。
+https://doi.org/10.1002/jgt.23269
+https://arxiv.org/html/2407.01101v2
+
+3. Cinna Davis 与 GPT-6.2 Astra，2026 年 11 月的公开未审证明。核对了其主定理、双区间计数引理、密度上界和构造部分。该文给出了所有正间距和正重数下的密度、圆上特征值及周期实现。该版本此前已经公开，应当引用。此文的定理陈述并未列出本文的有根构型目录或前两个可行周长。
+https://itsdavis.com/solved-conjectures/results/nonmixed-gap-packing/proof/
+
+4. 搜索使用了主题词和等价表述，包括 “nonmixed gaps packing periodic extremizers”, “integer translate packings equality cases”, “all optimal configurations forbidden distances”, “circulant maximum independent sets”, “admissible circumferences fixed number of centers” 及“整数平移装填 禁距 极值 周期 构型”。也核对了两跳循环图最大独立集等邻近命题，它们的参数和问题设定不同。
+https://www.sciencedirect.com/science/article/pii/S0166218X26000703
+
+5. 以 2025 年期刊论文 DOI 做前向追引核对时，OpenAlex 与 Crossref 期刊记录分别返回 0 条引文，Semantic Scholar 的该 DOI 记录同样返回 0。实际从公开网页找到了第 3 项，这一例子直接说明引文库的滞后。检索基于能访问的公开材料，未覆盖未公开稿件、未索引的新文、所有语言以及采用其他术语的文献。在查阅的材料中未找到与本文两条主定理完全相同的结论。数学正确性、文献新颖性与审稿价值应分别判断。
+https://openalex.org/W4411218641
+https://api.crossref.org/works/10.1002/jgt.23269
+
+四　署名、公开时间及优先权
+
+PDF 正文和元数据都使用“梁家聪”。审阅稿记录了研究委托与 AI 实际参与的环节。若用于投稿，署名人应亲自核阅证明、确认贡献与工具披露，按目标期刊的署名和 AI 政策作出相应声明。该版本尚处于本地。文件日期和 SHA-256 可用于版本比对，单凭它们无法证明某日已向公众公开。
+
+若决定公开，作者可在自己控制的 Zenodo 账户中上传 PDF、Lean 源码与复现包，填入真实姓名及本人已有的 ORCID（如有），选择版本 v1 与适合的许可。最终确认作者、标题、文件后公开，保留公开记录、该版 DOI、存储库上传记录与原始归档。Zenodo 的 publication date 字段可以填写原始出版日，平台还记录上传日。留证时应同时保留系统记录。更新论文时保留旧版本和各版标识。
+https://help.zenodo.org/docs/deposit/create-new-upload/
+https://help.zenodo.org/docs/deposit/describe-records/publication-date/
+https://zenodo.org/help/versioning
+
+遇到疑似抢发或遗漏引用，比较双方定理的假设、结论和可核验的公开日期，再向作者或期刊编辑提交相应版本、定位页及 DOI，请求核对和更正引用。较晚的论文不能仅凭自己的署名或本地日期推翻他人的更早公开。若有更早、可核验、已包含同一结果的公开记录，应将该记录用于优先权判断。有独立新证明或推广的人仍可在适当归功后发表。
+
+世界知识产权组织《版权条约》第 2 条将版权保护指向表达。数学概念本身不受该项版权专有。公开预印本能为“谁在何时发表了怎样的陈述和证明”提供可核查证据。署名、DOI 和 Lean 检查均不会自动授予数学命题的独占权或学界的第一发现认定。
+https://www.wipo.int/wipolex/en/text/295166
+https://euromathsoc.org/code-of-practice

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this proof and reproduction package, please cite the accompanying manuscript using the preferred citation below."
+type: software
+license: MIT
+title: "Periodic extremizers and gaps in admissible circumferences for integer translate packings — proof and reproduction package"
+version: "1.1"
+authors:
+  - family-names: "Liang"
+    given-names: "Jiacong"
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  title: "Periodic extremizers and gaps in admissible circumferences for integer translate packings"
+  authors:
+    - family-names: "Liang"
+      given-names: "Jiacong"
+  year: 2026
+  version: "1.1"
+  notes: "Author-review manuscript. Chinese author name: 梁家聪. 两段间距整数装填的最优周期构型与周长空档"
