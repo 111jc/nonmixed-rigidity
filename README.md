@@ -1,5 +1,7 @@
 # 两段间距整数装填的最优周期构型与周长空档
 
+复现包 v1.0.0 已在 Zenodo 归档，版本 DOI 为 `10.5281/zenodo.24741914`。[Zenodo 归档](https://doi.org/10.5281/zenodo.24741914) · [GitHub Release](https://github.com/111jc/nonmixed-rigidity/releases/tag/v1.0.0)
+
 [中文阅读稿](paper/zh.pdf) · [本次运行日志](review/run.log)
 
 在 2 ≤ q < b、m ≥ q−1 的模型下刻画周期取等构型。当 q ≥ 3 时，恰放 q 块的前两个可行周长为 P 和 P+b−1，其中 P=(m+2)b−q。
